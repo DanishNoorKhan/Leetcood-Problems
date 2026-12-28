@@ -1,32 +1,31 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int n = height.size();
-        vector<int>left(n,0);
-        vector<int>right(n,0);
-        stack<int> st;
+        int n=height.size();
+        int left = 0;
+        int right = n-1;
 
-        
-        //prefix maximum
-        left[0] = height[0];
-        for(int i=1; i<n; i++){
-            left[i] = max(height[i],left[i-1]);
+        int leftmax = height[left];
+        int rightmax = height[right];
+
+        int count = 0;
+        while(left < right){
+
+            if(height[left] < height[right]){
+
+                leftmax = max(leftmax,height[left]);
+                count += leftmax-height[left];
+                left++;
+            }
+            else{
+
+                rightmax = max(rightmax ,height[right]);
+                count += rightmax-height[right];
+                right--;
+            }
+
         }
 
-        //suffix maximum
-        right[n-1] = height[n-1];
-        for(int i=n-2; i>=0; i--){
-            right[i] = max(height[i],right[i+1]);
-        }
-
-        int watter_count = 0;
-
-        for(int i=0; i<n; i++){
-            watter_count += min(left[i],right[i]) - height[i];
-        }
-
-        return watter_count;
-
-
+        return count;
     }
 };
